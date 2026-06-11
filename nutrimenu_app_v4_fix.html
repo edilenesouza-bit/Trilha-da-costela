@@ -1,0 +1,497 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.screen{display:none;}
+.screen.active{display:block;}
+.wrap{width:340px;margin:0 auto;background:var(--color-background-secondary);border-radius:24px;border:0.5px solid var(--color-border-secondary);overflow:hidden;min-height:560px;}
+.status-bar{background:#111;color:#fff;font-size:11px;padding:8px 16px 6px;display:flex;justify-content:space-between;}
+.app-bar{background:#2E7D32;color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
+.app-bar-title{font-size:16px;font-weight:500;}
+.app-bar-sub{font-size:11px;opacity:.8;margin-top:1px;}
+.content{padding:14px 14px 18px;}
+.btn{display:block;width:100%;padding:11px;border-radius:10px;border:none;font-size:14px;font-weight:500;cursor:pointer;text-align:center;margin-bottom:8px;transition:opacity .15s;}
+.btn:active{opacity:.8;}
+.btn-green{background:#2E7D32;color:#fff;}
+.btn-outline{background:transparent;border:1.5px solid #2E7D32;color:#2E7D32;}
+.btn-gray{background:var(--color-background-primary);color:var(--color-text-primary);border:0.5px solid var(--color-border-tertiary);}
+.section-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-secondary);margin:12px 0 6px;}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
+.label-sm{font-size:12px;color:var(--color-text-secondary);margin-bottom:3px;}
+.input-field{width:100%;padding:10px 12px;border:0.5px solid var(--color-border-secondary);border-radius:8px;font-size:14px;background:var(--color-background-primary);color:var(--color-text-primary);margin:4px 0 10px;}
+.input-row{display:flex;gap:8px;}
+.input-row>div{flex:1;}
+.cat-tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none;}
+.cat-tabs::-webkit-scrollbar{display:none;}
+.tab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);}
+.tab.active{background:#2E7D32;color:#fff;border-color:#2E7D32;}
+.menu-list{padding:0 14px;}
+.menu-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.menu-item:last-child{border-bottom:none;}
+.food-emoji{font-size:26px;min-width:36px;text-align:center;}
+.food-name{font-size:13px;font-weight:500;color:var(--color-text-primary);}
+.food-desc{font-size:11px;color:var(--color-text-secondary);}
+.food-price{font-size:13px;font-weight:500;color:#2E7D32;margin-left:auto;white-space:nowrap;}
+.qty-ctrl{display:flex;align-items:center;gap:5px;margin-left:6px;}
+.qty-btn{width:24px;height:24px;border-radius:50%;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;color:var(--color-text-primary);}
+.qty-num{font-size:13px;font-weight:500;min-width:14px;text-align:center;color:var(--color-text-primary);}
+.cart-bar{background:#2E7D32;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;font-weight:500;}
+.badge-ct{background:#fff;color:#2E7D32;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;padding:3px 8px;border-radius:20px;}
+.chip-prep{background:#FFF8E1;color:#E65100;}
+.chip-coming{background:#E3F2FD;color:#0D47A1;}
+.chip-done{background:#E8F5E9;color:#1B5E20;}
+.progress-bar{height:5px;background:var(--color-background-secondary);border-radius:4px;margin:6px 0;overflow:hidden;}
+.progress-fill{height:100%;background:#2E7D32;border-radius:4px;transition:width .8s ease;}
+.bill-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);}
+.bill-row:last-child{border-bottom:none;}
+.bill-total{display:flex;justify-content:space-between;font-size:15px;font-weight:500;padding:10px 0 4px;color:var(--color-text-primary);}
+.waiter-card{display:flex;align-items:center;gap:10px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:10px;padding:10px 12px;margin-bottom:8px;}
+.avatar{width:38px;height:38px;border-radius:50%;background:#E8F5E9;color:#1B5E20;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;flex-shrink:0;}
+.splash{background:#1B5020;min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px 24px;text-align:center;}
+.validated-tag{display:flex;align-items:center;gap:6px;background:#E8F5E9;border:0.5px solid #A5D6A7;border-radius:8px;padding:7px 12px;font-size:12px;color:#1B5E20;margin-bottom:8px;}
+.error-msg{font-size:11px;color:#C62828;margin:-6px 0 6px;}
+.pix-box{background:#F1F8E9;border:0.5px solid #AED581;border-radius:10px;padding:14px;text-align:center;margin:8px 0;}
+.qr-ph{width:72px;height:72px;margin:8px auto;background:repeating-linear-gradient(45deg,#888 0,#888 2px,transparent 0,transparent 8px),repeating-linear-gradient(-45deg,#888 0,#888 2px,transparent 0,transparent 8px);border-radius:4px;border:2px solid #555;}
+.success-circle{width:64px;height:64px;background:#E8F5E9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:8px auto 12px;font-size:30px;}
+.tl-item{display:flex;gap:10px;margin-bottom:8px;}
+.tl-dot{width:9px;height:9px;border-radius:50%;margin-top:4px;flex-shrink:0;}
+.tl-dot.done{background:#2E7D32;}
+.tl-line{width:1px;background:var(--color-border-tertiary);flex-shrink:0;margin:13px 0 0 4px;}
+.outer{padding:0 0 1.5rem;}
+.top-ctrl{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.step-lbl{font-size:12px;color:var(--color-text-secondary);}
+.nav-arrows{display:flex;gap:8px;}
+.nav-btn{width:30px;height:30px;border-radius:8px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--color-text-primary);font-size:15px;}
+.nav-btn:disabled{opacity:.3;cursor:default;}
+.dots{display:flex;justify-content:center;gap:6px;padding:10px 0 4px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--color-border-secondary);transition:background .2s;}
+.dot.active{background:#2E7D32;}
+.kds-banner{background:#1B5E20;color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;}
+</style>
+
+<div class="outer">
+<h2 class="sr-only">NutriMenu Inteligente — simulação completa do pedido digital</h2>
+
+<div class="top-ctrl">
+  <span class="step-lbl" id="stepLbl">Tela inicial</span>
+  <div class="nav-arrows">
+    <button class="nav-btn" id="btnPrev" onclick="navStep(-1)" disabled aria-label="Anterior"><i class="ti ti-arrow-left"></i></button>
+    <button class="nav-btn" id="btnNext" onclick="navStep(1)" disabled aria-label="Próximo"><i class="ti ti-arrow-right"></i></button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- TELA 0: SPLASH -->
+  <div class="screen active" id="s0">
+    <div class="splash">
+      <div style="width:90px;height:90px;border:3px solid #A5D6A7;border-radius:12px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+        <i class="ti ti-qrcode" style="font-size:46px;color:#A5D6A7" aria-hidden="true"></i>
+      </div>
+      <div style="font-size:22px;font-weight:500;color:#fff;margin-bottom:4px;"><i class="ti ti-leaf" style="font-size:18px;margin-right:6px" aria-hidden="true"></i>NutriMenu</div>
+      <div style="font-size:13px;color:#A5D6A7;margin-bottom:20px;">Restaurante Trilha da Costela</div>
+      <p style="font-size:13px;color:#C8E6C9;margin-bottom:28px;line-height:1.7;">Aponte a câmera do celular para o QR Code da sua mesa para abrir o cardápio digital.</p>
+      <button onclick="goTo('s1')" style="background:#A5D6A7;color:#1B5E20;border:none;border-radius:20px;padding:11px 28px;font-size:14px;font-weight:500;cursor:pointer;">
+        <i class="ti ti-scan" style="font-size:14px;margin-right:6px" aria-hidden="true"></i>Simular leitura do QR Code
+      </button>
+    </div>
+  </div>
+
+  <!-- TELA 1: CARDÁPIO -->
+  <div class="screen" id="s1">
+    <div class="status-bar"><span>Trilha da Costela</span><span>📶 🔋</span></div>
+    <div class="app-bar">
+      <div><div class="app-bar-title"><i class="ti ti-leaf" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>NutriMenu</div><div class="app-bar-sub">Mesa 07 identificada</div></div>
+      <i class="ti ti-bell" style="font-size:20px;opacity:.8" aria-hidden="true"></i>
+    </div>
+    <div class="cat-tabs" id="catTabs">
+      <div class="tab active" onclick="setTab(0,this)">Carnes</div>
+      <div class="tab" onclick="setTab(1,this)">Bebidas</div>
+      <div class="tab" onclick="setTab(2,this)">Saladas</div>
+      <div class="tab" onclick="setTab(3,this)">Sobremesas</div>
+    </div>
+    <div class="menu-list" id="menuList"></div>
+    <div style="padding:0 14px 4px;">
+      <div class="section-label">Como prefere ser atendido?</div>
+      <button class="btn btn-green" onclick="goTo('s2')"><i class="ti ti-device-mobile" style="font-size:14px;margin-right:6px" aria-hidden="true"></i>Fazer pedido pelo app</button>
+      <button class="btn btn-outline" onclick="goTo('sgarcom')"><i class="ti ti-user" style="font-size:14px;margin-right:6px" aria-hidden="true"></i>Chamar garçom</button>
+    </div>
+    <div class="cart-bar" id="cartBar" onclick="abrirCarrinho()" style="display:none;">
+      <span><span class="badge-ct" id="cartCt">0</span><span style="margin-left:8px">Ver carrinho</span></span>
+      <span id="cartTot">R$ 0</span>
+    </div>
+  </div>
+
+  <!-- TELA 2: IDENTIFICAÇÃO -->
+  <div class="screen" id="s2">
+    <div class="status-bar"><span>Trilha da Costela</span><span>📶 🔋</span></div>
+    <div class="app-bar"><div><div class="app-bar-title">Identificação</div><div class="app-bar-sub">Informe sua comanda</div></div></div>
+    <div class="content">
+      <div class="validated-tag"><i class="ti ti-check" style="font-size:13px" aria-hidden="true"></i>Mesa 07 detectada automaticamente pelo QR Code</div>
+      <div class="card">
+        <div class="section-label">Confirme seus dados</div>
+        <div class="input-row">
+          <div>
+            <div class="label-sm">Número da mesa</div>
+            <input class="input-field" value="07" readonly style="background:var(--color-background-secondary);color:var(--color-text-secondary);" />
+            <div style="font-size:10px;color:#2E7D32;margin-top:-8px;margin-bottom:6px;"><i class="ti ti-lock" style="font-size:10px" aria-hidden="true"></i> Pelo QR Code</div>
+          </div>
+          <div>
+            <div class="label-sm">Número da comanda</div>
+            <input class="input-field" id="cmdInput" placeholder="Ex: 2847" maxlength="6" oninput="chkCmd()" />
+            <div class="error-msg" id="cmdErr" style="display:none;">Informe o número completo</div>
+          </div>
+        </div>
+        <button class="btn btn-green" id="btnIniciar" onclick="iniciarPedido()" disabled>
+          <i class="ti ti-salad" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>Iniciar pedido
+        </button>
+      </div>
+      <button class="btn btn-gray" onclick="goTo('s1')"><i class="ti ti-arrow-left" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>Voltar ao cardápio</button>
+    </div>
+  </div>
+
+  <!-- TELA GARÇOM -->
+  <div class="screen" id="sgarcom">
+    <div class="status-bar"><span>Trilha da Costela</span><span>📶 🔋</span></div>
+    <div class="app-bar"><div><div class="app-bar-title">Atendimento assistido</div><div class="app-bar-sub">Mesa 07</div></div></div>
+    <div class="content">
+      <div style="text-align:center;padding:20px 0 16px;">
+        <div style="width:72px;height:72px;background:#E8F5E9;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:32px;">🛎️</div>
+        <div style="font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;">Garçom chamado!</div>
+        <div style="font-size:13px;color:var(--color-text-secondary);line-height:1.6;">Um profissional está a caminho da mesa 07.</div>
+      </div>
+      <div class="waiter-card">
+        <div class="avatar">MR</div>
+        <div>
+          <div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Marcos Rocha</div>
+          <div style="font-size:11px;color:var(--color-text-secondary);">Garçom responsável · mesa 07</div>
+          <div style="font-size:11px;color:#2E7D32;margin-top:2px;"><i class="ti ti-clock" style="font-size:11px" aria-hidden="true"></i> Chegando em instantes</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="label-sm" style="margin-bottom:6px;">O garçom irá:</div>
+        <div style="font-size:12px;color:var(--color-text-secondary);line-height:1.9;">
+          <div><i class="ti ti-check" style="font-size:12px;color:#2E7D32;margin-right:6px" aria-hidden="true"></i>Anotar o pedido no dispositivo</div>
+          <div><i class="ti ti-check" style="font-size:12px;color:#2E7D32;margin-right:6px" aria-hidden="true"></i>Inserir o número da comanda</div>
+          <div><i class="ti ti-check" style="font-size:12px;color:#2E7D32;margin-right:6px" aria-hidden="true"></i>Enviar direto para a cozinha</div>
+          <div><i class="ti ti-check" style="font-size:12px;color:#2E7D32;margin-right:6px" aria-hidden="true"></i>Fechar a conta ao final</div>
+        </div>
+      </div>
+      <button class="btn btn-gray" onclick="goTo('s1')"><i class="ti ti-arrow-left" style="font-size:13px;margin-right:4px" aria-hidden="true"></i>Voltar ao cardápio</button>
+    </div>
+  </div>
+
+  <!-- TELA 3: CARRINHO -->
+  <div class="screen" id="s3">
+    <div class="status-bar"><span>Trilha da Costela</span><span>📶 🔋</span></div>
+    <div class="app-bar"><div><div class="app-bar-title">Carrinho</div><div class="app-bar-sub" id="carSubLbl">Comanda #— · Mesa 07</div></div></div>
+    <div class="content" id="cartContent"></div>
+  </div>
+
+  <!-- TELA 3b: CONFIRMAÇÃO ENVIO KDS -->
+  <div class="screen" id="s3b">
+    <div class="status-bar"><span>Trilha da Costela</span><span>📶 🔋</span></div>
+    <div class="app-bar"><div><div class="app-bar-title">Pedido confirmado</div><div class="app-bar-sub" id="kdsSubLbl">Enviado à cozinha</div></div></div>
+    <div class="kds-banner">
+      <i class="ti ti-check" style="font-size:18px" aria-hidden="true"></i>
+      <span>Pedido enviado ao KDS da cozinha!</span>
+    </div>
+    <div class="content">
+      <div class="card" style="margin-top:4px;">
+        <div class="section-label">Itens enviados</div>
+        <div id="kdsItens"></div>
+      </div>
+      <button class="btn btn-green" onclick="goTo('s4')">
+        <i class="ti ti-clock" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>Acompanhar preparo
+      </button>
+    </div>
+  </div>
+
+  <!-- TELA 4: ACOMPANHAMENTO -->
+  <div class="screen" id="s4">
+    <div class="status-bar"><span>Trilha da Costela</span><span>📶 🔋</span></div>
+    <div class="app-bar"><div><div class="app-bar-title">Acompanhamento</div><div class="app-bar-sub">Pedido na cozinha</div></div></div>
+    <div class="content">
+      <div style="font-size:13px;color:var(--color-text-secondary);margin-bottom:10px;">Status em tempo real:</div>
+      <div id="trackItems"></div>
+      <button class="btn btn-green" style="margin-top:4px;" onclick="goTo('s5')">
+        <i class="ti ti-receipt" style="font-size:14px;margin-right:4px" aria-hidden="true"></i>Fechar conta
+      </button>
+    </div>
+  </div>
+
+  <!-- TELA 5: PAGAMENTO -->
+  <div class="screen" id="s5">
+    <div class="status-bar"><span>Trilha da Costela</span><span>📶 🔋</span></div>
+    <div class="app-bar"><div><div class="app-bar-title">Fechar conta</div><div class="app-bar-sub" id="pagSubLbl">Comanda #— · Mesa 07</div></div></div>
+    <div class="content">
+      <div class="card" id="billCard"></div>
+      <div class="section-label">Forma de pagamento</div>
+      <div id="payOpts">
+        <button class="btn btn-green" onclick="pagar('pix')"><i class="ti ti-qrcode" style="font-size:14px;margin-right:6px" aria-hidden="true"></i>Pix (100% digital)</button>
+        <button class="btn btn-outline" onclick="pagar('card')"><i class="ti ti-credit-card" style="font-size:14px;margin-right:6px" aria-hidden="true"></i>Cartão crédito/débito</button>
+        <button class="btn btn-gray" onclick="pagar('garcom')"><i class="ti ti-user" style="font-size:14px;margin-right:6px" aria-hidden="true"></i>Pagar com o garçom</button>
+      </div>
+      <div id="payRes" style="display:none;"></div>
+    </div>
+  </div>
+
+</div><!-- wrap -->
+
+<div class="dots">
+  <div class="dot active" id="d0"></div>
+  <div class="dot" id="d1"></div>
+  <div class="dot" id="d2"></div>
+  <div class="dot" id="d3"></div>
+  <div class="dot" id="d4"></div>
+  <div class="dot" id="d5"></div>
+</div>
+<div style="text-align:center;margin-top:4px;"><span style="font-size:11px;color:var(--color-text-secondary);">NutriMenu Inteligente · Restaurante Trilha da Costela</span></div>
+</div>
+
+<script>
+const menuData = [
+  [{emoji:'🥩',name:'Costela ao bafo',desc:'12h lento · sem glúten · ⚠️ soja',price:78},
+   {emoji:'🍖',name:'Picanha na brasa',desc:'Ancho prime · ⚠️ laticínios',price:95},
+   {emoji:'🫀',name:'Fraldinha acebolada',desc:'Cebola caramelada · sem glúten',price:72}],
+  [{emoji:'🍺',name:'Chopp artesanal',desc:'500ml · contém glúten',price:18},
+   {emoji:'🥤',name:'Suco natural',desc:'Laranja, limão ou abacaxi',price:12},
+   {emoji:'💧',name:'Água mineral',desc:'500ml · com ou sem gás',price:6}],
+  [{emoji:'🥗',name:'Salada da horta',desc:'Orgânico · vegana',price:32},
+   {emoji:'🥑',name:'Salada de abacate',desc:'Azeite e limão · vegana',price:28}],
+  [{emoji:'🍮',name:'Pudim de leite',desc:'Receita tradicional · ⚠️ laticínios',price:22},
+   {emoji:'🍰',name:'Torta de chocolate',desc:'Brownie quente · ⚠️ glúten',price:26}]
+];
+
+const allQtys = [[0,0,0],[0,0,0],[0,0],[0,0]];
+let curTab = 0;
+let curScreen = 's0';
+let comanda = '';
+let progStarted = false;
+
+const SCREEN_ORDER = ['s0','s1','s2','s3','s3b','s4','s5'];
+const SCREEN_LABELS = {'s0':'Tela inicial','s1':'Cardápio','s2':'Identificação','sgarcom':'Atendimento — garçom','s3':'Carrinho','s3b':'Pedido enviado','s4':'Acompanhamento','s5':'Pagamento'};
+const DOT_MAP = {'s0':0,'s1':1,'s2':2,'sgarcom':2,'s3':3,'s3b':3,'s4':4,'s5':5};
+
+function goTo(id) {
+  document.getElementById(curScreen).classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  curScreen = id;
+  document.getElementById('stepLbl').textContent = SCREEN_LABELS[id] || id;
+  const di = DOT_MAP[id] ?? 0;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active', i===di));
+  document.getElementById('btnPrev').disabled = (id==='s0'||id==='s1');
+  document.getElementById('btnNext').disabled = (id==='s5'||id==='sgarcom');
+  if(id==='s4') startProgress();
+}
+
+function navStep(dir) {
+  const order = ['s0','s1','s2','s3','s4','s5'];
+  const i = order.indexOf(curScreen);
+  if(i===-1) return;
+  const ni = i+dir;
+  if(ni>=0 && ni<order.length) goTo(order[ni]);
+}
+
+function setTab(idx, el) {
+  curTab = idx;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderMenu();
+}
+
+function renderMenu() {
+  const items = menuData[curTab];
+  document.getElementById('menuList').innerHTML = items.map((item,i)=>`
+    <div class="menu-item">
+      <div class="food-emoji">${item.emoji}</div>
+      <div style="flex:1">
+        <div class="food-name">${item.name}</div>
+        <div class="food-desc">${item.desc}</div>
+      </div>
+      <div class="food-price">R$${item.price}</div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="changeQty(${curTab},${i},-1)">−</button>
+        <span class="qty-num" id="qt_${curTab}_${i}">${allQtys[curTab][i]||0}</span>
+        <button class="qty-btn" onclick="changeQty(${curTab},${i},1)">+</button>
+      </div>
+    </div>`).join('');
+}
+
+function changeQty(tab, idx, delta) {
+  allQtys[tab][idx] = Math.max(0, (allQtys[tab][idx]||0)+delta);
+  const el = document.getElementById('qt_'+tab+'_'+idx);
+  if(el) el.textContent = allQtys[tab][idx];
+  updateCartBar();
+}
+
+function updateCartBar() {
+  const flat = menuData.flat();
+  const flatQ = allQtys.flat();
+  const count = flatQ.reduce((a,b)=>a+b,0);
+  const total = flatQ.reduce((s,q,i)=>s+q*(flat[i]?.price||0),0);
+  const bar = document.getElementById('cartBar');
+  if(count>0){
+    bar.style.display='flex';
+    document.getElementById('cartCt').textContent=count;
+    document.getElementById('cartTot').textContent='R$ '+total;
+  } else {
+    bar.style.display='none';
+  }
+}
+
+function abrirCarrinho() {
+  renderCart();
+  goTo('s3');
+}
+
+function getSelectedItems() {
+  const items = [];
+  menuData.forEach((cat,ti)=>cat.forEach((item,ii)=>{
+    if((allQtys[ti][ii]||0)>0) items.push({...item, qty:allQtys[ti][ii]});
+  }));
+  return items;
+}
+
+function renderCart() {
+  document.getElementById('carSubLbl').textContent = comanda ? 'Comanda #'+comanda+' · Mesa 07' : 'Mesa 07';
+  const items = getSelectedItems();
+  const subtotal = items.reduce((s,i)=>s+i.price*i.qty,0);
+  const taxa = Math.round(subtotal*0.1*100)/100;
+  const total = subtotal+taxa;
+
+  let rows = '';
+  if(items.length===0){
+    rows = '<div style="text-align:center;padding:18px 0;font-size:13px;color:var(--color-text-secondary);">Nenhum item adicionado ainda.</div>';
+  } else {
+    rows = items.map(i=>`<div class="bill-row"><span>${i.emoji} ${i.name} ×${i.qty}</span><span>R$ ${(i.price*i.qty).toFixed(2)}</span></div>`).join('');
+    rows += `<div class="bill-row"><span style="color:var(--color-text-secondary)">Taxa de serviço (10%)</span><span style="color:var(--color-text-secondary)">R$ ${taxa.toFixed(2)}</span></div>`;
+    rows += `<div class="bill-total"><span>Total</span><span>R$ ${total.toFixed(2)}</span></div>`;
+  }
+
+  const btnEnviar = items.length>0
+    ? `<button class="btn btn-green" id="btnEnviarCozinha" onclick="enviarParaCozinha()"><i class="ti ti-send" style="font-size:14px;margin-right:4px"></i>Confirmar e enviar para a cozinha</button>`
+    : '';
+
+  document.getElementById('cartContent').innerHTML = `
+    <div class="card">${rows}</div>
+    ${btnEnviar}
+    <button class="btn btn-gray" onclick="goTo('s1')"><i class="ti ti-arrow-left" style="font-size:13px;margin-right:4px"></i>Continuar escolhendo</button>`;
+}
+
+function enviarParaCozinha() {
+  const items = getSelectedItems();
+  if(items.length===0) return;
+
+  // Monta tela de confirmação KDS
+  document.getElementById('kdsSubLbl').textContent = comanda ? 'Comanda #'+comanda+' · Mesa 07' : 'Mesa 07';
+  document.getElementById('kdsItens').innerHTML = items.map(i=>`
+    <div class="bill-row">
+      <span>${i.emoji} ${i.name} ×${i.qty}</span>
+      <span style="color:#2E7D32;font-weight:500;">R$ ${(i.price*i.qty).toFixed(2)}</span>
+    </div>`).join('');
+
+  // Monta tela de acompanhamento dinâmica
+  renderTracking(items);
+
+  // Monta extrato no pagamento
+  renderBill(items);
+
+  goTo('s3b');
+}
+
+function renderTracking(items) {
+  const statuses = [
+    {cls:'chip-prep', icon:'ti-flame', label:'Em preparo'},
+    {cls:'chip-coming', icon:'ti-truck-delivery', label:'A caminho'},
+    {cls:'chip-done', icon:'ti-check', label:'Entregue'}
+  ];
+  document.getElementById('trackItems').innerHTML = items.map((item,i)=>{
+    const st = statuses[Math.min(i, statuses.length-1)];
+    const pct = [55,95,100][Math.min(i,2)];
+    const tempo = i===0 ? `⏱ <span id="tmMain">18 min</span>` : i===1 ? '⏱ Chegando agora' : '✅ Na mesa';
+    return `<div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:13px;font-weight:500;color:var(--color-text-primary);">${item.emoji} ${item.name}</span>
+        <span class="chip ${st.cls}" id="stItem${i}"><i class="ti ${st.icon}" style="font-size:11px"></i> ${st.label}</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prItem${i}" style="width:${pct}%"></div></div>
+      <div style="font-size:11px;color:var(--color-text-secondary);">${tempo}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderBill(items) {
+  document.getElementById('pagSubLbl').textContent = comanda ? 'Comanda #'+comanda+' · Mesa 07' : 'Mesa 07';
+  const subtotal = items.reduce((s,i)=>s+i.price*i.qty,0);
+  const taxa = Math.round(subtotal*0.1*100)/100;
+  const total = subtotal+taxa;
+  document.getElementById('billCard').innerHTML =
+    `<div class="section-label">Extrato detalhado</div>`+
+    items.map(i=>`<div class="bill-row"><span>${i.emoji} ${i.name} ×${i.qty}</span><span>R$ ${(i.price*i.qty).toFixed(2)}</span></div>`).join('')+
+    `<div class="bill-row"><span style="color:var(--color-text-secondary)">Taxa de serviço (10%)</span><span style="color:var(--color-text-secondary)">R$ ${taxa.toFixed(2)}</span></div>`+
+    `<div class="bill-total"><span>Total</span><span>R$ ${total.toFixed(2)}</span></div>`;
+}
+
+function chkCmd() {
+  const v = document.getElementById('cmdInput').value.trim();
+  document.getElementById('btnIniciar').disabled = v.length<3;
+  document.getElementById('cmdErr').style.display = (v.length>0&&v.length<3)?'block':'none';
+}
+
+function iniciarPedido() {
+  comanda = document.getElementById('cmdInput').value.trim();
+  renderCart();
+  goTo('s3');
+}
+
+function startProgress() {
+  if(progStarted) return;
+  progStarted=true;
+  let t=18;
+  const iv=setInterval(()=>{
+    t=Math.max(0,t-1);
+    const tmEl = document.getElementById('tmMain');
+    if(tmEl) tmEl.textContent = t>0?t+' min':'Finalizando...';
+    const pr = document.getElementById('prItem0');
+    if(pr) pr.style.width = Math.min(55+Math.round((18-t)/18*45),100)+'%';
+    if(t===0){
+      clearInterval(iv);
+      const st = document.getElementById('stItem0');
+      if(st){ st.className='chip chip-done'; st.innerHTML='<i class="ti ti-check" style="font-size:11px"></i> Entregue'; }
+    }
+  },1000);
+}
+
+function pagar(tipo) {
+  document.getElementById('payOpts').style.display='none';
+  const el=document.getElementById('payRes');
+  el.style.display='block';
+  if(tipo==='pix'){
+    el.innerHTML=`<div class="pix-box"><div style="font-size:13px;color:#33691E;font-weight:500;">Pix — escaneie para pagar</div><div class="qr-ph"></div><div style="font-size:12px;font-weight:500;color:#33691E;margin-top:4px;">trilhacostela@pix.com</div><div style="font-size:11px;color:#558B2F;margin-top:2px;">QR Code válido por 5 minutos</div></div><button class="btn btn-green" onclick="confirmarPago()">Confirmar pagamento</button>`;
+  } else if(tipo==='card'){
+    el.innerHTML=`<div class="card"><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;">Dados do cartão</div><input class="input-field" value="•••• •••• •••• 4321" readonly /><input class="input-field" value="Validade: 12/27" readonly /></div><button class="btn btn-green" onclick="confirmarPago()">Confirmar pagamento</button>`;
+  } else {
+    el.innerHTML=`<div class="waiter-card"><div class="avatar">MR</div><div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary);">Garçom chamado</div><div style="font-size:11px;color:var(--color-text-secondary);">Marcos irá à mesa 07 para o fechamento</div></div></div><button class="btn btn-gray" onclick="confirmarPago()">Pagamento confirmado pelo garçom</button>`;
+  }
+}
+
+function confirmarPago() {
+  document.getElementById('payRes').innerHTML=`
+    <div class="success-circle">✅</div>
+    <div style="text-align:center;margin-bottom:14px;">
+      <div style="font-size:15px;font-weight:500;color:var(--color-text-primary);">Pagamento confirmado!</div>
+      <div style="font-size:12px;color:var(--color-text-secondary);margin-top:4px;">Comanda encerrada · Boa saída!</div>
+    </div>
+    <div class="card">
+      <div class="section-label">Resumo do atendimento</div>
+      <div class="tl-item"><div><div class="tl-dot done"></div><div class="tl-line" style="height:18px"></div></div><div style="font-size:12px;color:var(--color-text-secondary);">QR Code escaneado · mesa identificada</div></div>
+      <div class="tl-item"><div><div class="tl-dot done"></div><div class="tl-line" style="height:18px"></div></div><div style="font-size:12px;color:var(--color-text-secondary);">Cardápio visualizado · itens selecionados</div></div>
+      <div class="tl-item"><div><div class="tl-dot done"></div><div class="tl-line" style="height:18px"></div></div><div style="font-size:12px;color:var(--color-text-secondary);">Comanda vinculada · pedido enviado ao KDS</div></div>
+      <div class="tl-item"><div><div class="tl-dot done"></div><div class="tl-line" style="height:18px"></div></div><div style="font-size:12px;color:var(--color-text-secondary);">Preparo acompanhado em tempo real</div></div>
+      <div class="tl-item"><div><div class="tl-dot done"></div></div><div style="font-size:12px;color:var(--color-text-secondary);">Conta fechada · liberação automática</div></div>
+    </div>`;
+}
+
+renderMenu();
+</script>
